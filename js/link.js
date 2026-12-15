@@ -12,7 +12,7 @@ const $ = (id) => document.getElementById(id);
 async function main() {
   $('store').href = APP_STORE_URL;
   if (!checkOpenOrClose()) {
-    $('ended').hidden = false;
+    showStoreGuide();
     return;
   }
   let code = '';
@@ -104,6 +104,23 @@ async function main() {
   await showSide(false);
   $('slip').hidden = false;
   $('qrcard').hidden = false;
+}
+
+// Web版が終わった後の画面：アプリで開くボタンと、ストアへの案内。
+function showStoreGuide() {
+  $('ended').hidden = false;
+  $('make').hidden = true; // Web版の交換票づくりは終了している
+  if (/Android/i.test(navigator.userAgent)) {
+    // Android版はまだ公開していない。公開したら、ボタンを Google Play 向けに出す。
+    $('store').hidden = true;
+    $('androidSoon').hidden = false;
+    return;
+  }
+  // 入れている人向け。コードは # の後ろのまま、アプリ専用のリンクで渡す。
+  if (location.hash.length > 1) {
+    $('openApp').href = `osyacole://t${location.hash}`;
+    $('openApp').hidden = false;
+  }
 }
 
 function showError(message) {

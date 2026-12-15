@@ -6,6 +6,8 @@
 <meta name="robots" content="noindex">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self'; script-src 'self'; connect-src 'self'; media-src 'self' blob: mediastream:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>交換票 | サク写シャッ!</title>
+<!-- Safari で開いた時に、上に「開く」の案内を出す -->
+<meta name="apple-itunes-app" content="app-id=6796346724">
 <!-- X などに貼ったときのカード（中身は # の後ろなので、全員同じカードになる） -->
 <meta property="og:title" content="サク写シャッ! の交換票">
 <meta property="og:description" content="譲れる写真・欲しい写真が一目で分かります">
@@ -16,8 +18,11 @@
 <body>
 <header>サク写シャッ! 交換票</header>
 <main>
-  <div id="ended" class="card error" hidden>
-    無料公開の期間は終了しました（11/21 12:00 まで）。ご利用ありがとうございました。
+  <!-- Web版の公開期間（11/21まで）の後は、アプリへ案内する（2026-12-15） -->
+  <div id="ended" class="card center" hidden>
+    <p>この交換票は、サク写シャッ! のアプリで見られます</p>
+    <p class="muted">開けない時は、アプリを最新版にしてください</p>
+    <p class="muted" id="androidSoon" hidden>Android版は準備中です</p>
   </div>
   <div id="error" class="card error" hidden></div>
   <section id="slip" class="card" hidden>
@@ -42,7 +47,8 @@
     <button id="stopScan" class="btn secondary" type="button">閉じる</button>
   </section>
   <section class="card">
-    <a class="btn" href="../">自分の交換票を作る</a>
+    <a class="btn" id="openApp" href="#" hidden>アプリで開く</a>
+    <a class="btn" id="make" href="../">自分の交換票を作る</a>
     <a class="btn secondary" id="store" href="#" rel="noopener">App Store で開く</a>
   </section>
 </main>
